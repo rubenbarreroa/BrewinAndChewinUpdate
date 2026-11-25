@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_tankard": {
+    "has_rice_wine": {
       "conditions": {
         "items": [
           {
-            "items": "brewinandchewin:tankard"
+            "items": "brewinandchewin:rice_wine"
           }
         ]
       },
@@ -13,14 +13,16 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "brewinandchewin:fermenting/pale_jane_from_rice_wine"
+        "recipes": [
+          "brewinandchewin:fermenting/pale_jane_from_rice_wine"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
-      "has_tankard",
+      "has_rice_wine",
       "has_the_recipe"
     ]
   ],

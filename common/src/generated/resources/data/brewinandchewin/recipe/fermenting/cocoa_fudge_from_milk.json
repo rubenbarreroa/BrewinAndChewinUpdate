@@ -1,7 +1,7 @@
 {
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
-    "amount": 250,
+    "amount": 500,
     "ingredient": {
       "tag": "#c:milk"
     },
@@ -10,16 +10,9 @@
   "category": "meals",
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:cocoa_beans"
-    },
-    {
-      "item": "minecraft:cocoa_beans"
-    },
-    []
+    "minecraft:sugar",
+    "minecraft:cocoa_beans",
+    "minecraft:cocoa_beans"
   ],
   "result": {
     "count": 1,

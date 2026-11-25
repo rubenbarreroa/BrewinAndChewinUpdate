@@ -2,14 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "p": {
-      "item": "brewinandchewin:scarlet_cheese_wedge"
-    }
+    "p": "brewinandchewin:scarlet_cheese_wedge"
   },
   "pattern": [
-    "ppp",
-    "p p",
-    "ppp"
+    "pp",
+    "pp"
   ],
   "result": {
     "count": 1,

@@ -10,25 +10,17 @@ import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.block.ComposterBlock;
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.minecraft.world.level.levelgen.GenerationStep;
-import umpaz.brewinandchewin.common.world.BnCBiomeFeatures;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import umpaz.brewinandchewin.BrewinAndChewin;
 import umpaz.brewinandchewin.common.attachment.RagingAttachment;
 import umpaz.brewinandchewin.common.attachment.TipsyHeartsAttachment;
+import umpaz.brewinandchewin.common.crafting.display.KegFermentingRecipeDisplay;
 import umpaz.brewinandchewin.common.network.clientbound.*;
-import umpaz.brewinandchewin.common.network.serverbound.EMIFillFermentingRecipeServerboundPacket;
-import umpaz.brewinandchewin.common.network.serverbound.EMIFillPouringRecipeServerboundPacket;
-import umpaz.brewinandchewin.common.network.serverbound.JEITransferKegRecipeServerboundPacket;
-import umpaz.brewinandchewin.common.network.serverbound.SetLabelContentsServerboundPacket;
+import umpaz.brewinandchewin.common.registry.BnCCommonRecipeBookCategories;
 import umpaz.brewinandchewin.common.registry.BnCBlockEntityTypes;
 import umpaz.brewinandchewin.common.registry.BnCBlocks;
 import umpaz.brewinandchewin.common.registry.BnCCreativeTabs;
-import umpaz.brewinandchewin.common.registry.BnCDataComponents;
 import umpaz.brewinandchewin.common.registry.BnCEffects;
-import umpaz.brewinandchewin.common.registry.BnCFeatures;
 import umpaz.brewinandchewin.common.registry.BnCFluids;
 import umpaz.brewinandchewin.common.registry.BnCItems;
 import umpaz.brewinandchewin.common.registry.BnCLootConditions;
@@ -56,7 +48,6 @@ public class BrewinAndChewinFabric implements ModInitializer {
         registerContents();
         registerNetwork();
         registerCompostables();
-        registerWorldGeneration();
         registerFluidAttributeHandlers();
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
             BrewinAndChewinFabric.server = server;
@@ -100,9 +91,7 @@ public class BrewinAndChewinFabric implements ModInitializer {
         BnCBlocks.registerAll();
         BnCBlockEntityTypes.registerAll();
         BnCCreativeTabs.registerAll();
-        BnCDataComponents.registerAll();
         BnCEffects.registerAll();
-        BnCFeatures.registerAll();
         BnCFluids.registerAll();
         BnCItems.registerAll();
         BnCLootConditions.registerAll();
@@ -110,59 +99,35 @@ public class BrewinAndChewinFabric implements ModInitializer {
         BnCLootModificationEvents.init();
         BnCMenuTypes.registerAll();
         BnCParticleTypes.registerAll();
+        BnCCommonRecipeBookCategories.registerAll();
+        KegFermentingRecipeDisplay.registerAll();
         BnCRecipeTypes.registerAll();
         BnCRecipeSerializers.registerAll();
+        RecipeSynchronization.synchronizeRecipeSerializer(BnCRecipeSerializers.FERMENTING);
+        RecipeSynchronization.synchronizeRecipeSerializer(BnCRecipeSerializers.KEG_POURING);
 
         ItemStorage.SIDED.registerForBlockEntity((blockEntity, direction) -> (SidedKegWrapperFabric)blockEntity.getSidedHandler(direction), BnCBlockEntityTypes.KEG);
         FluidStorage.SIDED.registerForBlockEntity((blockEntity, direction) -> (KegFluidTankFabric)blockEntity.getFluidTank(), BnCBlockEntityTypes.KEG);
     }
 
     private static void registerNetwork() {
-        PayloadTypeRegistry.playS2C().register(ClearKegFluidContainerComponentsClientboundPacket.TYPE, ClearKegFluidContainerComponentsClientboundPacket.STREAM_CODEC);
-        PayloadTypeRegistry.playS2C().register(MakeNextPlayerChatTipsyClientboundPacket.TYPE, MakeNextPlayerChatTipsyClientboundPacket.STREAM_CODEC);
-        PayloadTypeRegistry.playS2C().register(SendRecipeBookValuesClientboundPacket.TYPE, SendRecipeBookValuesClientboundPacket.STREAM_CODEC);
-        PayloadTypeRegistry.playS2C().register(SyncNumbedHeartsClientboundPacket.TYPE, SyncNumbedHeartsClientboundPacket.STREAM_CODEC);
-        PayloadTypeRegistry.playS2C().register(SyncRagingStacksClientboundPacket.TYPE, SyncRagingStacksClientboundPacket.STREAM_CODEC);
-
-        PayloadTypeRegistry.playC2S().register(JEITransferKegRecipeServerboundPacket.TYPE, JEITransferKegRecipeServerboundPacket.STREAM_CODEC);
-        PayloadTypeRegistry.playC2S().register(EMIFillFermentingRecipeServerboundPacket.TYPE, EMIFillFermentingRecipeServerboundPacket.STREAM_CODEC);
-        PayloadTypeRegistry.playC2S().register(EMIFillPouringRecipeServerboundPacket.TYPE, EMIFillPouringRecipeServerboundPacket.STREAM_CODEC);
-        PayloadTypeRegistry.playC2S().register(SetLabelContentsServerboundPacket.TYPE, SetLabelContentsServerboundPacket.STREAM_CODEC);
-
-        ServerPlayNetworking.registerGlobalReceiver(JEITransferKegRecipeServerboundPacket.TYPE, (payload, context) -> payload.handle(context.player()));
-        ServerPlayNetworking.registerGlobalReceiver(EMIFillFermentingRecipeServerboundPacket.TYPE, (payload, context) -> payload.handle(context.player()));
-        ServerPlayNetworking.registerGlobalReceiver(EMIFillPouringRecipeServerboundPacket.TYPE, (payload, context) -> payload.handle(context.player()));
-        ServerPlayNetworking.registerGlobalReceiver(SetLabelContentsServerboundPacket.TYPE, (payload, context) -> payload.handle(context.player()));
-    }
-
-    private static void registerWorldGeneration() {
-        BiomeModifications.addFeature(BiomeSelectors.tag(BnCBiomeFeatures.HAS_WILD_CORN),
-                GenerationStep.Decoration.VEGETAL_DECORATION, BnCBiomeFeatures.PLACED_WILD_CORN);
-        BiomeModifications.addFeature(BiomeSelectors.tag(BnCBiomeFeatures.HAS_WILD_GRAPES),
-                GenerationStep.Decoration.VEGETAL_DECORATION, BnCBiomeFeatures.PLACED_WILD_GRAPES);
+        PayloadTypeRegistry.clientboundPlay().register(ClearKegFluidContainerComponentsClientboundPacket.TYPE, ClearKegFluidContainerComponentsClientboundPacket.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(MakeNextPlayerChatTipsyClientboundPacket.TYPE, MakeNextPlayerChatTipsyClientboundPacket.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(SendRecipeBookValuesClientboundPacket.TYPE, SendRecipeBookValuesClientboundPacket.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(SyncNumbedHeartsClientboundPacket.TYPE, SyncNumbedHeartsClientboundPacket.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(SyncRagingStacksClientboundPacket.TYPE, SyncRagingStacksClientboundPacket.STREAM_CODEC);
     }
 
     private static void registerCompostables() {
-        ComposterBlock.COMPOSTABLES.put(BnCItems.KIMCHI, 0.5F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.PICKLED_PICKLES, 0.5F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.QUICHE_SLICE, 0.85F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.QUICHE, 1.0F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.RED_GRAPES, 0.65F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.WHITE_GRAPES, 0.65F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.RED_GRAPE_SEEDS, 0.3F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.WHITE_GRAPE_SEEDS, 0.3F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.RICH_CHOCOLATE_CAKE, 1.0F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.PUMPKIN_ROLL, 1.0F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.GLOW_BERRY_MERINGUE_PIE, 1.0F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.SLICE_OF_RICH_CHOCOLATE_CAKE, 0.85F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.SLICE_OF_GLOW_BERRY_MERINGUE_PIE, 0.85F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.SLICE_OF_PUMPKIN_ROLL, 0.85F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.CORN_BREAD, 0.85F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.CORN_MUFFIN, 0.85F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.TORTILLA, 0.85F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.CORN, 0.65F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.CORNMEAL, 0.65F);
-        ComposterBlock.COMPOSTABLES.put(BnCItems.CORN_KERNELS, 0.3F);
+        net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents.MODIFY.register(context -> {
+            var cLowMed = new net.minecraft.world.item.component.Compostable(net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_LOW_MEDIUM);
+            var cMedHigh = new net.minecraft.world.item.component.Compostable(net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH);
+            var cFull = new net.minecraft.world.item.component.Compostable(net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE);
+
+            context.modify(java.util.List.of(BnCItems.KIMCHI, BnCItems.PICKLED_PICKLES), (b, i) -> b.set(net.minecraft.core.component.DataComponents.COMPOSTABLE, cLowMed));
+            context.modify(java.util.List.of(BnCItems.QUICHE_SLICE), (b, i) -> b.set(net.minecraft.core.component.DataComponents.COMPOSTABLE, cMedHigh));
+            context.modify(java.util.List.of(BnCItems.QUICHE), (b, i) -> b.set(net.minecraft.core.component.DataComponents.COMPOSTABLE, cFull));
+        });
     }
 
     private static void registerFluidAttributeHandlers() {
@@ -203,17 +168,6 @@ public class BrewinAndChewinFabric implements ModInitializer {
         FluidVariantAttributes.register(BnCFluids.FLOWING_WITHERING_DROSS, BnCFluidVariantAttributeHandler.INSTANCE);
         FluidVariantAttributes.register(BnCFluids.KOMBUCHA, BnCFluidVariantAttributeHandler.INSTANCE);
         FluidVariantAttributes.register(BnCFluids.FLOWING_KOMBUCHA, BnCFluidVariantAttributeHandler.INSTANCE);
-
-        FluidVariantAttributes.register(BnCFluids.RED_WINE, BnCFluidVariantAttributeHandler.INSTANCE);
-        FluidVariantAttributes.register(BnCFluids.FLOWING_RED_WINE, BnCFluidVariantAttributeHandler.INSTANCE);
-        FluidVariantAttributes.register(BnCFluids.WHITE_WINE, BnCFluidVariantAttributeHandler.INSTANCE);
-        FluidVariantAttributes.register(BnCFluids.FLOWING_WHITE_WINE, BnCFluidVariantAttributeHandler.INSTANCE);
-        FluidVariantAttributes.register(BnCFluids.CURRANT_WINE, BnCFluidVariantAttributeHandler.INSTANCE);
-        FluidVariantAttributes.register(BnCFluids.FLOWING_CURRANT_WINE, BnCFluidVariantAttributeHandler.INSTANCE);
-        FluidVariantAttributes.register(BnCFluids.VERRUCA_WINE, BnCFluidVariantAttributeHandler.INSTANCE);
-        FluidVariantAttributes.register(BnCFluids.FLOWING_VERRUCA_WINE, BnCFluidVariantAttributeHandler.INSTANCE);
-        FluidVariantAttributes.register(BnCFluids.TWISTED_WINE, BnCFluidVariantAttributeHandler.INSTANCE);
-        FluidVariantAttributes.register(BnCFluids.FLOWING_TWISTED_WINE, BnCFluidVariantAttributeHandler.INSTANCE);
 
         FluidVariantAttributes.register(BnCFluids.FLAXEN_CHEESE, BnCFluidVariantAttributeHandler.INSTANCE);
         FluidVariantAttributes.register(BnCFluids.FLOWING_FLAXEN_CHEESE, BnCFluidVariantAttributeHandler.INSTANCE);

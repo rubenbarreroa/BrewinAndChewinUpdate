@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_rennet": {
+    "has_brown_mushroom": {
       "conditions": {
         "items": [
           {
-            "items": "brewinandchewin:rennet"
+            "items": "minecraft:brown_mushroom"
           }
         ]
       },
@@ -13,14 +13,16 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "brewinandchewin:fermenting/flaxen_cheese_from_milk"
+        "recipes": [
+          "brewinandchewin:fermenting/flaxen_cheese_from_milk"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
-      "has_rennet",
+      "has_brown_mushroom",
       "has_the_recipe"
     ]
   ],

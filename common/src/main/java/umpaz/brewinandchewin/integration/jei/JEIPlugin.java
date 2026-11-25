@@ -70,8 +70,9 @@ public class JEIPlugin implements IModPlugin {
                         }
 
                         @Override
+                        // Not implemented because marked for removal.
                         public ITypedIngredient<Object> getTypedIngredient() {
-                            return null;
+                            throw new UnsupportedOperationException("getTypedIngredient is not implemented for KegScreen.");
                         }
 
                         @Override

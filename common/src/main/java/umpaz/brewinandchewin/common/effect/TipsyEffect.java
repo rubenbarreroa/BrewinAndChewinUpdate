@@ -1,6 +1,7 @@
 package umpaz.brewinandchewin.common.effect;
 
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,7 +25,7 @@ public class TipsyEffect extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
         if (amplifier >= FREEZE_IMMUNITY_AMPLIFIER && entity.getTicksFrozen() > 0)
             entity.setTicksFrozen(0);
         return true;

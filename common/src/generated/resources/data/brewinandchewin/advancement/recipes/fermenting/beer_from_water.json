@@ -13,15 +13,17 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "brewinandchewin:fermenting/beer_from_water"
+        "recipes": [
+          "brewinandchewin:fermenting/beer_from_water"
+        ]
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_wheat_dough": {
+    "has_wheat": {
       "conditions": {
         "items": [
           {
-            "items": "farmersdelight:wheat_dough"
+            "items": "minecraft:wheat"
           }
         ]
       },
@@ -31,7 +33,7 @@
   "requirements": [
     [
       "has_tankard",
-      "has_wheat_dough",
+      "has_wheat",
       "has_the_recipe"
     ]
   ],

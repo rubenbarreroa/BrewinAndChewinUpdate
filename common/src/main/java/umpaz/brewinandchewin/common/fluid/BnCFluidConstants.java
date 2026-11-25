@@ -1,27 +1,28 @@
 package umpaz.brewinandchewin.common.fluid;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import umpaz.brewinandchewin.BrewinAndChewin;
 
 public class BnCFluidConstants {
     public static class Textures {
-        public static final ResourceLocation FLUID_STILL_TEXTURE = ResourceLocation.withDefaultNamespace("block/water_still"); //ResourceLocation(BrewinAndChewin.MODID, "block/honey_fluid_still");
-        public static final ResourceLocation FLUID_FLOWING_TEXTURE = ResourceLocation.withDefaultNamespace("block/water_flow"); //ResourceLocation(BrewinAndChewin.MODID, "block/honey_fluid_flow");
+        public static final Identifier FLUID_STILL_TEXTURE = Identifier.withDefaultNamespace("block/water_still");
+        public static final Identifier FLUID_FLOWING_TEXTURE = Identifier.withDefaultNamespace("block/water_flow");
 
-        public static final ResourceLocation FLAXEN_STILL_TEXTURE = BrewinAndChewin.asResource("block/flaxen_cheese_still");
-        public static final ResourceLocation FLAXEN_FLOWING_TEXTURE = BrewinAndChewin.asResource("block/flaxen_cheese_flow");
+        public static final Identifier FLAXEN_STILL_TEXTURE = BrewinAndChewin.asResource("block/flaxen_cheese_still");
+        public static final Identifier FLAXEN_FLOWING_TEXTURE = BrewinAndChewin.asResource("block/flaxen_cheese_flow");
 
-        public static final ResourceLocation SCARLET_STILL_TEXTURE = BrewinAndChewin.asResource("block/scarlet_cheese_still");
-        public static final ResourceLocation SCARLET_FLOWING_TEXTURE = BrewinAndChewin.asResource("block/scarlet_cheese_flow");
+        public static final Identifier SCARLET_STILL_TEXTURE = BrewinAndChewin.asResource("block/scarlet_cheese_still");
+        public static final Identifier SCARLET_FLOWING_TEXTURE = BrewinAndChewin.asResource("block/scarlet_cheese_flow");
 
-        public static final ResourceLocation HONEY_FLUID_STILL_TEXTURE = ResourceLocation.withDefaultNamespace("block/honey_block_top"); //ResourceLocation(BrewinAndChewin.MODID, "block/honey_fluid_still");
-        public static final ResourceLocation HONEY_FLUID_FLOWING_TEXTURE = ResourceLocation.withDefaultNamespace("block/honey_block_top"); //ResourceLocation(BrewinAndChewin.MODID, "block/honey_fluid_flow");
+        public static final Identifier HONEY_FLUID_STILL_TEXTURE = Identifier.withDefaultNamespace("block/honey_block_top");
+        public static final Identifier HONEY_FLUID_FLOWING_TEXTURE = Identifier.withDefaultNamespace("block/honey_block_top");
     }
-    
+
     public static class Colors {
         public static final int DEFAULT = 0xFFFFFFFF;
 
         public static final int BEER = 0xFFFBB117;
+        public static final int VODKA = 0xFFE7FDF6;
         public static final int MEAD = 0xFFFFD32D;
         public static final int EGG_GROG = 0xFFFFFFFF;
         public static final int STRONGROOT_ALE = 0xFFBC4A4F;
@@ -36,12 +37,5 @@ public class BnCFluidConstants {
         public static final int BLOODY_MARY = 0xFF84160D;
         public static final int RED_RUM = 0xFF521810;
         public static final int WITHERING_DROSS = 0xFF191411;
-
-        public static final int RED_WINE = 0xFF7B1E2B;
-        public static final int WHITE_WINE = 0xFFE9DFA8;
-        public static final int CURRANT_WINE = 0xFF6E2A55;
-        public static final int VERRUCA_WINE = 0xFF8E2F2F;
-        public static final int TWISTED_WINE = 0xFF2F8F86;
-        public static final int VODKA = 0xFFE7FDF6;
     }
 }

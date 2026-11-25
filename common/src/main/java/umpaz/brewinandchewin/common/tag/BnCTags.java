@@ -21,12 +21,6 @@ public class BnCTags {
         public static final TagKey<Item> FOOD_JERKY_MEAT = modItemTag("foods/jerky_meat");
         public static final TagKey<Item> FOOD_PIZZA_TOPPING = modItemTag("foods/pizza_topping");
         public static final TagKey<Item> PLAYER_WORKSTATIONS_KEGS = modItemTag("player_workstations/kegs");
-        public static final TagKey<Item> GRAPES = modItemTag("grapes");
-        public static final TagKey<Item> WINES = modItemTag("wines");
-        public static final TagKey<Item> DISTILLATES = modItemTag("distillates");
-        public static final TagKey<Item> JAMS = modItemTag("jams");
-        public static final TagKey<Item> HAGGIS_MEAT = modItemTag("foods/haggis_meat");
-        public static final TagKey<Item> HAGGIS_VEGETABLE = modItemTag("foods/haggis_vegetable");
 
         private static TagKey<Item> modItemTag(String path) {
             return TagKey.create(Registries.ITEM, BrewinAndChewin.asResource(path));
@@ -38,7 +32,6 @@ public class BnCTags {
         public static final TagKey<Block> CHEESE_WHEELS_RIPE = modBlockTag("cheese_wheels/ripe");
         public static final TagKey<Block> FREEZE_SOURCES = modBlockTag("freeze_sources");
         public static final TagKey<Block> PLAYER_WORKSTATIONS_KEGS = modBlockTag("player_workstations/kegs");
-        public static final TagKey<Block> WILD_GRAPES_GROW_ON = modBlockTag("wild_grapes_grow_on");
 
         private static TagKey<Block> modBlockTag(String path) {
             return TagKey.create(Registries.BLOCK, BrewinAndChewin.asResource(path));
@@ -55,6 +48,7 @@ public class BnCTags {
 
     public static class Fluids {
         public static final TagKey<Fluid> BEER = modFluidTag("beer");
+        public static final TagKey<Fluid> VODKA = modFluidTag("vodka");
         public static final TagKey<Fluid> MEAD = modFluidTag("mead");
         public static final TagKey<Fluid> RICE_WINE = modFluidTag("rice_wine");
         public static final TagKey<Fluid> PALE_JANE = modFluidTag("pale_jane");
@@ -70,13 +64,6 @@ public class BnCTags {
         public static final TagKey<Fluid> WITHERING_DROSS = modFluidTag("withering_dross");
         public static final TagKey<Fluid> KOMBUCHA = modFluidTag("kombucha");
 
-        public static final TagKey<Fluid> RED_WINE = modFluidTag("red_wine");
-        public static final TagKey<Fluid> WHITE_WINE = modFluidTag("white_wine");
-        public static final TagKey<Fluid> CURRANT_WINE = modFluidTag("currant_wine");
-        public static final TagKey<Fluid> VERRUCA_WINE = modFluidTag("verruca_wine");
-        public static final TagKey<Fluid> TWISTED_WINE = modFluidTag("twisted_wine");
-        public static final TagKey<Fluid> VODKA = modFluidTag("vodka");
-
         public static final TagKey<Fluid> FLAXEN_CHEESE = modFluidTag("flaxen_cheese");
         public static final TagKey<Fluid> SCARLET_CHEESE = modFluidTag("scarlet_cheese");
 
@@ -88,8 +75,6 @@ public class BnCTags {
     public static class Effects {
         public static final TagKey<MobEffect> MILK_BOTTLE_LOW_PRIORITY = modEffectTag("low_priority/milk_bottle");
         public static final TagKey<MobEffect> HOT_COCOA_LOW_PRIORITY = modEffectTag("low_priority/hot_cocoa");
-        public static final TagKey<MobEffect> TWISTED_WINE_AFFLICTIONS = modEffectTag("twisted_wine_afflictions");
-        public static final TagKey<MobEffect> OLD_WINE_EFFECTS = modEffectTag("old_wine_effects");
 
         private static TagKey<MobEffect> modEffectTag(String path) {
             return TagKey.create(Registries.MOB_EFFECT, BrewinAndChewin.asResource(path));

@@ -3,202 +3,132 @@ package umpaz.brewinandchewin.common.registry;
 import com.google.common.collect.Sets;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.Rarity;
 import org.jetbrains.annotations.Nullable;
 import umpaz.brewinandchewin.BrewinAndChewin;
-import umpaz.brewinandchewin.common.item.*;
-import umpaz.brewinandchewin.common.block.GrapeColour;
-import umpaz.brewinandchewin.common.compat.nomansland.BnCNMLItems;
-import umpaz.brewinandchewin.common.compat.nomansland.NMLIntegration;
+import umpaz.brewinandchewin.common.item.BoozeItem;
+import umpaz.brewinandchewin.common.item.DreadNogItem;
+import umpaz.brewinandchewin.common.item.JamJarItem;
+import umpaz.brewinandchewin.common.item.KegItem;
 import vectorwing.farmersdelight.common.item.ConsumableItem;
 
 import java.util.LinkedHashSet;
+
 public class BnCItems {
     public static LinkedHashSet<Item> CREATIVE_TAB_ITEMS = Sets.newLinkedHashSet();
+
+    private static Item.Properties itemProps(String name) {
+        return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, BrewinAndChewin.asResource(name)));
+    }
+
+    private static Item.Properties blockItemProps(String name) {
+        return itemProps(name).useBlockDescriptionPrefix();
+    }
 
     public static void registerWithTab(String name, Item item) {
         registerWithTab(name, item, null);
     }
 
     public static void registerWithTab(String name, Item item, @Nullable String requiredMod) {
-        Registry.register(BuiltInRegistries.ITEM, BrewinAndChewin.asResource(name), item);
+        if (item != TANKARD) {
+            Registry.register(BuiltInRegistries.ITEM, BrewinAndChewin.asResource(name), item);
+        }
         if (requiredMod == null || BrewinAndChewin.getHelper().isModLoaded(requiredMod))
             CREATIVE_TAB_ITEMS.add(item);
     }
-    
-    public static final Item KEG = new KegItem(BnCBlocks.KEG, new Item.Properties().stacksTo(1));
-    public static final Item HEATING_CASK = new BlockItem(BnCBlocks.HEATING_CASK, new Item.Properties());
-    public static final Item ICE_CRATE = new BlockItem(BnCBlocks.ICE_CRATE, new Item.Properties());
-    public static final Item COASTER = new BlockItem(BnCBlocks.COASTER, new Item.Properties());
 
-    public static final Item AGING_CASK = new BlockItem(BnCBlocks.AGING_CASK, new Item.Properties());
-    public static final Item BOTTLE_RACK = new BlockItem(BnCBlocks.BOTTLE_RACK, new Item.Properties());
+    public static final Item KEG = new KegItem(BnCBlocks.KEG, blockItemProps("keg").stacksTo(1));
+    public static final Item HEATING_CASK = new BlockItem(BnCBlocks.HEATING_CASK, blockItemProps("heating_cask"));
+    public static final Item ICE_CRATE = new BlockItem(BnCBlocks.ICE_CRATE, blockItemProps("ice_crate"));
+    public static final Item COASTER = new BlockItem(BnCBlocks.COASTER, blockItemProps("coaster"));
 
-    public static Item TANKARD = new Item(new Item.Properties());
+    public static final Item TANKARD = Registry.register(BuiltInRegistries.ITEM, BrewinAndChewin.asResource("tankard"), new Item(itemProps("tankard")));
 
-    public static final Item RENNET = new Item(new Item.Properties().food(BnCFoods.RENNET));
+    public static final Item BEER = new BoozeItem(() -> BnCFluids.BEER, itemProps("beer")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.BEER, BnCFoods.ConsumableDefs.BEER));
+    public static final Item VODKA = new BoozeItem(() -> BnCFluids.VODKA, itemProps("vodka")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.VODKA, BnCFoods.ConsumableDefs.VODKA));
+    public static final Item MEAD = new BoozeItem(() -> BnCFluids.MEAD, itemProps("mead")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.MEAD, BnCFoods.ConsumableDefs.MEAD));
+    public static final Item RICE_WINE = new BoozeItem(() -> BnCFluids.RICE_WINE, itemProps("rice_wine")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.RICE_WINE, BnCFoods.ConsumableDefs.RICE_WINE));
+    public static final Item PALE_JANE = new BoozeItem(() -> BnCFluids.PALE_JANE, itemProps("pale_jane")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.PALE_JANE, BnCFoods.ConsumableDefs.PALE_JANE));
+    public static final Item EGG_GROG = new BoozeItem(() -> BnCFluids.EGG_GROG, itemProps("egg_grog")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.EGG_GROG, BnCFoods.ConsumableDefs.EGG_GROG));
+    public static final Item GLITTERING_GRENADINE = new BoozeItem(() -> BnCFluids.GLITTERING_GRENADINE, itemProps("glittering_grenadine")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.GLITTERING_GRENADINE, BnCFoods.ConsumableDefs.GLITTERING_GRENADINE));
+    public static final Item SACCHARINE_RUM = new BoozeItem(() -> BnCFluids.SACCHARINE_RUM, itemProps("saccharine_rum")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.SACCHARINE_RUM, BnCFoods.ConsumableDefs.SACCHARINE_RUM));
+    public static final Item SALTY_FOLLY = new BoozeItem(() -> BnCFluids.SALTY_FOLLY, itemProps("salty_folly")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.SALTY_FOLLY, BnCFoods.ConsumableDefs.SALTY_FOLLY));
+    public static final Item BLOODY_MARY = new BoozeItem(() -> BnCFluids.BLOODY_MARY, itemProps("bloody_mary")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.BLOODY_MARY, BnCFoods.ConsumableDefs.BLOODY_MARY));
+    public static final Item RED_RUM = new BoozeItem(() -> BnCFluids.RED_RUM, itemProps("red_rum")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.RED_RUM, BnCFoods.ConsumableDefs.RED_RUM));
+    public static final Item STRONGROOT_ALE = new BoozeItem(() -> BnCFluids.STRONGROOT_ALE, itemProps("strongroot_ale")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.STRONGROOT_ALE, BnCFoods.ConsumableDefs.STRONGROOT_ALE));
+    public static final Item STEEL_TOE_STOUT = new BoozeItem(() -> BnCFluids.STEEL_TOE_STOUT, itemProps("steel_toe_stout")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.STEEL_TOE_STOUT, BnCFoods.ConsumableDefs.STEEL_TOE_STOUT));
+    public static final Item DREAD_NOG = new DreadNogItem(() -> BnCFluids.DREAD_NOG, itemProps("dread_nog")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.DREAD_NOG, BnCFoods.ConsumableDefs.DREAD_NOG));
+    public static final Item WITHERING_DROSS = new BoozeItem(() -> BnCFluids.WITHERING_DROSS, itemProps("withering_dross")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.WITHERING_DROSS, BnCFoods.ConsumableDefs.WITHERING_DROSS));
 
-    public static final Item RED_GRAPES = new Item(new Item.Properties().food(BnCFoods.GRAPES));
-    public static final Item WHITE_GRAPES = new Item(new Item.Properties().food(BnCFoods.GRAPES));
-    public static final Item RED_GRAPE_SEEDS = new GrapeSeedsItem(BnCBlocks.RED_GRAPE_BUSH, GrapeColour.RED, new Item.Properties());
-    public static final Item WHITE_GRAPE_SEEDS = new GrapeSeedsItem(BnCBlocks.WHITE_GRAPE_BUSH, GrapeColour.WHITE, new Item.Properties());
+    public static final Item KOMBUCHA = new BoozeItem(() -> BnCFluids.KOMBUCHA, itemProps("kombucha")
+            .stacksTo(16).craftRemainder(BnCItems.TANKARD).usingConvertsTo(BnCItems.TANKARD).food(BnCFoods.KOMBUCHA, BnCFoods.ConsumableDefs.KOMBUCHA));
 
-    public static final Item RED_WINE = new WineItem(WineType.RED, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE));
-    public static final Item WHITE_WINE = new WineItem(WineType.WHITE, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE));
-    public static final Item CURRANT_WINE = new WineItem(WineType.CURRANT, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE));
-    public static final Item VERRUCA_WINE = new WineItem(WineType.VERRUCA, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE));
-    public static final Item TWISTED_WINE = new WineItem(WineType.TWISTED, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE));
-    public static final Item RICE_WINE = new WineItem(WineType.RICE, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE));
-    public static final Item VODKA = new WineItem(WineType.VODKA, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE));
-    public static final Item OLD_WINE = new WineItem(WineType.OLD, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE).rarity(Rarity.UNCOMMON));
+    public static final Item UNRIPE_FLAXEN_CHEESE_WHEEL = new BlockItem(BnCBlocks.UNRIPE_FLAXEN_CHEESE_WHEEL, blockItemProps("unripe_flaxen_cheese_wheel").stacksTo(16));
+    public static final Item FLAXEN_CHEESE_WHEEL = new BlockItem(BnCBlocks.FLAXEN_CHEESE_WHEEL, blockItemProps("flaxen_cheese_wheel").stacksTo(16));
+    public static final Item FLAXEN_CHEESE_WEDGE = new Item(itemProps("flaxen_cheese_wedge").food(BnCFoods.FLAXEN_CHEESE));
 
-    public static final Item BRANDY = new DistillateItem(2, 4800, false, false, new Item.Properties().stacksTo(16));
-    public static final Item AQUA_VITAE = new DistillateItem(5, 6000, false, false, new Item.Properties().stacksTo(16));
-    public static final Item SICKENING_TINCTURE = new DistillateItem(0, 0, true, false, new Item.Properties().stacksTo(16));
-    public static final Item DELICIOUS_TINCTURE = new DistillateItem(0, 0, false, true, new Item.Properties().stacksTo(16));
+    public static final Item UNRIPE_SCARLET_CHEESE_WHEEL = new BlockItem(BnCBlocks.UNRIPE_SCARLET_CHEESE_WHEEL, blockItemProps("unripe_scarlet_cheese_wheel").stacksTo(16));
+    public static final Item SCARLET_CHEESE_WHEEL = new BlockItem(BnCBlocks.SCARLET_CHEESE_WHEEL, blockItemProps("scarlet_cheese_wheel").stacksTo(16));
+    public static final Item SCARLET_CHEESE_WEDGE = new Item(itemProps("scarlet_cheese_wedge").food(BnCFoods.SCARLET_CHEESE));
 
-    public static final Item LABEL = new LabelItem(new Item.Properties());
+    public static final Item VEGETABLE_OMELET = new ConsumableItem(itemProps("vegetable_omelet").stacksTo(16).food(BnCFoods.VEGETABLE_OMELET, BnCFoods.ConsumableDefs.VEGETABLE_OMELET).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL), true);
+    public static final Item CREAMY_ONION_SOUP = new ConsumableItem(itemProps("creamy_onion_soup").stacksTo(16).food(BnCFoods.CREAMY_ONION_SOUP, BnCFoods.ConsumableDefs.CREAMY_ONION_SOUP).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL), true);
+    public static final Item CHEESY_PASTA = new ConsumableItem(itemProps("cheesy_pasta").stacksTo(16).food(BnCFoods.CHEESY_PASTA, BnCFoods.ConsumableDefs.CHEESY_PASTA).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL), true);
+    public static final Item HORROR_LASAGNA = new ConsumableItem(itemProps("horror_lasagna").stacksTo(16).food(BnCFoods.HORROR_LASAGNA, BnCFoods.ConsumableDefs.HORROR_LASAGNA).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL), true);
+    public static final Item SCARLET_PIEROGI = new ConsumableItem(itemProps("scarlet_pierogi").stacksTo(16).food(BnCFoods.SCARLET_PIEROGI, BnCFoods.ConsumableDefs.SCARLET_PIEROGI).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL), true);
 
-    public static final Item BEER = new BoozeItem(() -> BnCFluids.BEER, new Item.Properties()
-            .stacksTo(16).craftRemainder(BnCItems.TANKARD).food(BnCFoods.BEER));
-    public static final Item MEAD = new BoozeItem(() -> BnCFluids.MEAD, new Item.Properties()
-            .stacksTo(16).craftRemainder(BnCItems.TANKARD).food(BnCFoods.MEAD));
-    public static final Item PALE_JANE = new BoozeItem(() -> BnCFluids.PALE_JANE, new Item.Properties()
-            .stacksTo(16).craftRemainder(BnCItems.TANKARD).food(BnCFoods.PALE_JANE));
-    public static final Item EGG_GROG = new BoozeItem(() -> BnCFluids.EGG_GROG, new Item.Properties()
-            .stacksTo(16).craftRemainder(BnCItems.TANKARD).food(BnCFoods.EGG_GROG));
-    public static final Item GLITTERING_GRENADINE = new BoozeItem(() -> BnCFluids.GLITTERING_GRENADINE, new Item.Properties()
-            .stacksTo(16).craftRemainder(BnCItems.TANKARD).food(BnCFoods.GLITTERING_GRENADINE));
-    public static final Item SACCHARINE_RUM = new BoozeItem(() -> BnCFluids.SACCHARINE_RUM, new Item.Properties()
-            .stacksTo(16).craftRemainder(BnCItems.TANKARD).food(BnCFoods.SACCHARINE_RUM));
-    public static final Item SALTY_FOLLY = new BoozeItem(() -> BnCFluids.SALTY_FOLLY, new Item.Properties()
-            .stacksTo(16).craftRemainder(BnCItems.TANKARD).food(BnCFoods.SALTY_FOLLY));
-    public static final Item BLOODY_MARY = new BoozeItem(() -> BnCFluids.BLOODY_MARY,  new Item.Properties()
-            .stacksTo(16).craftRemainder(BnCItems.TANKARD).food(BnCFoods.BLOODY_MARY));
-    public static final Item RED_RUM = new BoozeItem(() -> BnCFluids.RED_RUM, new Item.Properties()
-            .stacksTo(16).craftRemainder(BnCItems.TANKARD).food(BnCFoods.RED_RUM));
-    public static final Item STRONGROOT_ALE = new BoozeItem(() -> BnCFluids.STRONGROOT_ALE, new Item.Properties()
-            .stacksTo(16).craftRemainder(BnCItems.TANKARD).food(BnCFoods.STRONGROOT_ALE));
-    public static final Item STEEL_TOE_STOUT = new BoozeItem(() -> BnCFluids.STEEL_TOE_STOUT, new Item.Properties()
-            .stacksTo(16).craftRemainder(BnCItems.TANKARD).food(BnCFoods.STEEL_TOE_STOUT));
-    public static final Item DREAD_NOG = new DreadNogItem(() -> BnCFluids.DREAD_NOG, new Item.Properties()
-            .stacksTo(16).craftRemainder(BnCItems.TANKARD).food(BnCFoods.DREAD_NOG));
-    public static final Item WITHERING_DROSS = new BoozeItem(() -> BnCFluids.WITHERING_DROSS, new Item.Properties()
-            .stacksTo(16).craftRemainder(BnCItems.TANKARD).food(BnCFoods.WITHERING_DROSS));
+    public static final Item FIERY_FONDUE_POT = new BlockItem(BnCBlocks.FIERY_FONDUE_POT, blockItemProps("fiery_fondue_pot").stacksTo(1));
+    public static final Item FIERY_FONDUE = new ConsumableItem(itemProps("fiery_fondue").stacksTo(16).food(BnCFoods.FIERY_FONDUE, BnCFoods.ConsumableDefs.FIERY_FONDUE).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL), true);
 
-    public static final Item KOMBUCHA = new BoozeItem(() -> BnCFluids.KOMBUCHA, new Item.Properties()
-            .stacksTo(16).craftRemainder(BnCItems.TANKARD).food(BnCFoods.KOMBUCHA));
+    public static final Item PIZZA = new BlockItem(BnCBlocks.PIZZA, blockItemProps("pizza").stacksTo(1));
+    public static final Item QUICHE = new BlockItem(BnCBlocks.QUICHE, blockItemProps("quiche"));
 
-    public static final Item UNRIPE_FLAXEN_CHEESE_WHEEL = new BlockItem(BnCBlocks.UNRIPE_FLAXEN_CHEESE_WHEEL, new Item.Properties().stacksTo(16));
-    public static final Item FLAXEN_CHEESE_WHEEL = new BlockItem(BnCBlocks.FLAXEN_CHEESE_WHEEL, new Item.Properties().stacksTo(16));
-    public static final Item FLAXEN_CHEESE_WEDGE = new Item(new Item.Properties().food(BnCFoods.FLAXEN_CHEESE));
+    public static final Item PIZZA_SLICE = new Item(itemProps("pizza_slice").food(BnCFoods.PIZZA_SLICE));
+    public static final Item QUICHE_SLICE = new Item(itemProps("quiche_slice").food(BnCFoods.QUICHE_SLICE, BnCFoods.ConsumableDefs.FAST_FOOD));
 
-    public static final Item UNRIPE_SCARLET_CHEESE_WHEEL = new BlockItem(BnCBlocks.UNRIPE_SCARLET_CHEESE_WHEEL, new Item.Properties().stacksTo(16));
-    public static final Item SCARLET_CHEESE_WHEEL = new BlockItem(BnCBlocks.SCARLET_CHEESE_WHEEL, new Item.Properties().stacksTo(16));
-    public static final Item SCARLET_CHEESE_WEDGE = new Item(new Item.Properties().food(BnCFoods.SCARLET_CHEESE));
+    public static final Item HAM_AND_CHEESE_SANDWICH = new Item(itemProps("ham_and_cheese_sandwich").food(BnCFoods.HAM_AND_CHEESE_SANDWICH));
 
-    public static final Item VEGETABLE_OMELET = new ConsumableItem(new Item.Properties().stacksTo(16).food(BnCFoods.VEGETABLE_OMELET).craftRemainder(Items.BOWL), true);
-    public static final Item CREAMY_ONION_SOUP = new ConsumableItem(new Item.Properties().stacksTo(16).food(BnCFoods.CREAMY_ONION_SOUP).craftRemainder(Items.BOWL), true);
-    public static final Item CHEESY_PASTA = new ConsumableItem(new Item.Properties().stacksTo(16).food(BnCFoods.CHEESY_PASTA).craftRemainder(Items.BOWL), true);
-    public static final Item HORROR_LASAGNA = new ConsumableItem(new Item.Properties().stacksTo(16).food(BnCFoods.HORROR_LASAGNA).craftRemainder(Items.BOWL), true);
-    public static final Item SCARLET_PIEROGI = new ConsumableItem(new Item.Properties().stacksTo(16).food(BnCFoods.SCARLET_PIEROGI).craftRemainder(Items.BOWL), true);
+    public static final Item KIMCHI = new ConsumableItem(itemProps("kimchi").food(BnCFoods.KIMCHI));
+    public static final Item JERKY = new ConsumableItem(itemProps("jerky").food(BnCFoods.JERKY, BnCFoods.ConsumableDefs.FAST_FOOD));
+    public static final Item PICKLED_PICKLES = new ConsumableItem(itemProps("pickled_pickles").food(BnCFoods.PICKLED_PICKLES));
+    public static final Item KIPPERS = new ConsumableItem(itemProps("kippers").food(BnCFoods.KIPPERS));
+    public static final Item COCOA_FUDGE = new ConsumableItem(itemProps("cocoa_fudge").food(BnCFoods.COCOA_FUDGE, BnCFoods.ConsumableDefs.COCOA_FUDGE));
 
-    public static final Item FIERY_FONDUE_POT = new BlockItem(BnCBlocks.FIERY_FONDUE_POT, new Item.Properties().stacksTo(1));
-    public static final Item FIERY_FONDUE = new ConsumableItem(new Item.Properties().stacksTo(16).food(BnCFoods.FIERY_FONDUE).craftRemainder(Items.BOWL), true);
-
-    public static final Item PIZZA = new BlockItem(BnCBlocks.PIZZA, new Item.Properties().stacksTo(1));
-    public static final Item QUICHE = new BlockItem(BnCBlocks.QUICHE, new Item.Properties());
-
-    public static final Item PIZZA_SLICE = new Item(new Item.Properties().food(BnCFoods.PIZZA_SLICE));
-    public static final Item QUICHE_SLICE = new Item(new Item.Properties().food(BnCFoods.QUICHE_SLICE));
-
-    public static final Item HAM_AND_CHEESE_SANDWICH = new Item(new Item.Properties().food(BnCFoods.HAM_AND_CHEESE_SANDWICH));
-
-    public static final Item RICH_CHOCOLATE_CAKE = new BlockItem(BnCBlocks.RICH_CHOCOLATE_CAKE, new Item.Properties().stacksTo(1));
-    public static final Item SLICE_OF_RICH_CHOCOLATE_CAKE = new ConsumableItem(new Item.Properties().food(BnCFoods.RICH_CHOCOLATE_CAKE_SLICE));
-    public static final Item GLOW_BERRY_MERINGUE_PIE = new BlockItem(BnCBlocks.GLOW_BERRY_MERINGUE_PIE, new Item.Properties().stacksTo(1));
-    public static final Item SLICE_OF_GLOW_BERRY_MERINGUE_PIE = new ConsumableItem(new Item.Properties().food(BnCFoods.GLOW_BERRY_MERINGUE_PIE_SLICE));
-    public static final Item PUMPKIN_ROLL = new BlockItem(BnCBlocks.PUMPKIN_ROLL, new Item.Properties().stacksTo(1));
-    public static final Item SLICE_OF_PUMPKIN_ROLL = new ConsumableItem(new Item.Properties().food(BnCFoods.PUMPKIN_ROLL_SLICE));
-
-    public static final Item ASPIC_CUBE = new ConsumableItem(new Item.Properties().food(BnCFoods.ASPIC_CUBE));
-    public static final Item CHOPPED_LIVER = new ConsumableItem(new Item.Properties().stacksTo(16).craftRemainder(Items.BOWL).food(BnCFoods.CHOPPED_LIVER), true);
-    public static final Item GRITS = new ConsumableItem(new Item.Properties().stacksTo(16).craftRemainder(Items.BOWL).food(BnCFoods.GRITS));
-
-    public static final Item GLOW_BROWNIE = new ConsumableItem(new Item.Properties().food(BnCFoods.GLOW_BROWNIE));
-    public static final Item APPLE_TURNOVER = new ConsumableItem(new Item.Properties().food(BnCFoods.APPLE_TURNOVER));
-    public static final Item JAM_SANDWICH = new Item(new Item.Properties().food(BnCFoods.JAM_SANDWICH));
-    public static final Item BUTTERSCOTCH_CANDY = new Item(new Item.Properties().food(BnCFoods.BUTTERSCOTCH_CANDY));
-
-    public static final Item RAW_CROISSANT = new ConsumableItem(new Item.Properties().food(BnCFoods.RAW_CROISSANT));
-    public static final Item CROISSANT = new Item(new Item.Properties().food(BnCFoods.CROISSANT));
-    public static final Item RAW_SAUSAGE = new Item(new Item.Properties().food(BnCFoods.RAW_SAUSAGE));
-    public static final Item COOKED_SAUSAGE = new Item(new Item.Properties().food(BnCFoods.COOKED_SAUSAGE));
-    public static final Item HAGGIS = new ConsumableItem(new Item.Properties().food(BnCFoods.HAGGIS));
-    public static final Item INNARDS = new ConsumableItem(new Item.Properties().food(BnCFoods.INNARDS));
-
-    public static final Item CORN = new Item(new Item.Properties().food(BnCFoods.CORN));
-    public static final Item COOKED_CORN = new Item(new Item.Properties().food(BnCFoods.COOKED_CORN));
-    public static final Item POPPED_CORN = new Item(new Item.Properties().food(BnCFoods.POPPED_CORN));
-    public static final Item CANDIED_CORN = new Item(new Item.Properties().food(BnCFoods.CANDIED_CORN));
-    public static final Item CORN_KERNELS = new ItemNameBlockItem(BnCBlocks.CORN_CROP, new Item.Properties());
-    public static final Item WILD_CORN = new BlockItem(BnCBlocks.WILD_CORN, new Item.Properties());
-    public static final Item WILD_GRAPES = new BlockItem(BnCBlocks.WILD_GRAPES, new Item.Properties());
-    public static final Item TRELLIS = new BlockItem(BnCBlocks.TRELLIS, new Item.Properties());
-    public static final Item CORNMEAL = new Item(new Item.Properties());
-    public static final Item CORN_DOUGH = new ConsumableItem(new Item.Properties().food(BnCFoods.CORN_DOUGH));
-    public static final Item RAW_MUFFIN = new ConsumableItem(new Item.Properties().food(BnCFoods.RAW_MUFFIN));
-    public static final Item CORN_BREAD = new Item(new Item.Properties().food(BnCFoods.CORN_BREAD));
-    public static final Item CORN_MUFFIN = new Item(new Item.Properties().food(BnCFoods.CORN_MUFFIN));
-    public static final Item TORTILLA = new Item(new Item.Properties().food(BnCFoods.TORTILLA));
-
-    public static final Item KIMCHI = new ConsumableItem(new Item.Properties().food(BnCFoods.KIMCHI));
-    public static final Item JERKY = new ConsumableItem(new Item.Properties().food(BnCFoods.JERKY));
-    public static final Item PICKLED_PICKLES = new ConsumableItem(new Item.Properties().food(BnCFoods.PICKLED_PICKLES));
-    public static final Item KIPPERS = new ConsumableItem(new Item.Properties().food(BnCFoods.KIPPERS));
-    public static final Item COCOA_FUDGE = new ConsumableItem(new Item.Properties().food(BnCFoods.COCOA_FUDGE));
-
-    public static final Item SWEET_BERRY_JAM = new JamJarItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).food(BnCFoods.SWEET_BERRY_JAM));
-    public static final Item GLOW_BERRY_MARMALADE = new JamJarItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).food(BnCFoods.GLOW_BERRY_MARMALADE));
-    public static final Item APPLE_JELLY = new JamJarItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).food(BnCFoods.APPLE_JELLY));
+    public static final Item SWEET_BERRY_JAM = new JamJarItem(itemProps("sweet_berry_jam").stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).food(BnCFoods.SWEET_BERRY_JAM, BnCFoods.ConsumableDefs.JAM_JAR));
+    public static final Item GLOW_BERRY_MARMALADE = new JamJarItem(itemProps("glow_berry_marmalade").stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).food(BnCFoods.GLOW_BERRY_MARMALADE, BnCFoods.ConsumableDefs.JAM_JAR));
+    public static final Item APPLE_JELLY = new JamJarItem(itemProps("apple_jelly").stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).food(BnCFoods.APPLE_JELLY, BnCFoods.ConsumableDefs.JAM_JAR));
 
     public static void registerAll() {
         registerWithTab("keg", KEG);
         registerWithTab("heating_cask", HEATING_CASK);
         registerWithTab("ice_crate", ICE_CRATE);
         registerWithTab("coaster", COASTER);
-        registerWithTab("aging_cask", AGING_CASK);
-        registerWithTab("bottle_rack", BOTTLE_RACK);
 
         registerWithTab("tankard", TANKARD);
-
-        registerWithTab("red_grapes", RED_GRAPES);
-        registerWithTab("white_grapes", WHITE_GRAPES);
-        registerWithTab("red_grape_seeds", RED_GRAPE_SEEDS);
-        registerWithTab("white_grape_seeds", WHITE_GRAPE_SEEDS);
-
-        registerWithTab("red_wine", RED_WINE);
-        registerWithTab("white_wine", WHITE_WINE);
-        registerWithTab("currant_wine", CURRANT_WINE);
-        registerWithTab("verruca_wine", VERRUCA_WINE);
-        registerWithTab("twisted_wine", TWISTED_WINE);
-        registerWithTab("rice_wine", RICE_WINE);
-        registerWithTab("old_wine", OLD_WINE);
-
-        registerWithTab("brandy", BRANDY);
-        registerWithTab("aqua_vitae", AQUA_VITAE);
-        registerWithTab("sickening_tincture", SICKENING_TINCTURE);
-        registerWithTab("delicious_tincture", DELICIOUS_TINCTURE);
-
-        registerWithTab("label", LABEL);
 
         registerWithTab("beer", BEER);
         registerWithTab("vodka", VODKA);
         registerWithTab("mead", MEAD);
+        registerWithTab("rice_wine", RICE_WINE);
         registerWithTab("pale_jane", PALE_JANE);
         registerWithTab("egg_grog", EGG_GROG);
         registerWithTab("glittering_grenadine", GLITTERING_GRENADINE);
@@ -237,49 +167,6 @@ public class BnCItems {
         registerWithTab("quiche_slice", QUICHE_SLICE);
 
         registerWithTab("ham_and_cheese_sandwich", HAM_AND_CHEESE_SANDWICH);
-
-        registerWithTab("rennet", RENNET);
-
-        registerWithTab("rich_chocolate_cake", RICH_CHOCOLATE_CAKE);
-        registerWithTab("slice_of_rich_chocolate_cake", SLICE_OF_RICH_CHOCOLATE_CAKE);
-        registerWithTab("glow_berry_meringue_pie", GLOW_BERRY_MERINGUE_PIE);
-        registerWithTab("slice_of_glow_berry_meringue_pie", SLICE_OF_GLOW_BERRY_MERINGUE_PIE);
-        registerWithTab("pumpkin_roll", PUMPKIN_ROLL);
-        registerWithTab("slice_of_pumpkin_roll", SLICE_OF_PUMPKIN_ROLL);
-
-        registerWithTab("aspic_cube", ASPIC_CUBE);
-        registerWithTab("chopped_liver", CHOPPED_LIVER);
-        registerWithTab("grits", GRITS);
-
-        registerWithTab("glow_brownie", GLOW_BROWNIE);
-        registerWithTab("apple_turnover", APPLE_TURNOVER);
-        registerWithTab("jam_sandwich", JAM_SANDWICH);
-        registerWithTab("butterscotch_candy", BUTTERSCOTCH_CANDY);
-
-        registerWithTab("raw_croissant", RAW_CROISSANT);
-        registerWithTab("croissant", CROISSANT);
-        registerWithTab("raw_sausage", RAW_SAUSAGE);
-        registerWithTab("cooked_sausage", COOKED_SAUSAGE);
-        registerWithTab("haggis", HAGGIS);
-        registerWithTab("innards", INNARDS);
-
-        registerWithTab("corn", CORN);
-        registerWithTab("cooked_corn", COOKED_CORN);
-        registerWithTab("popped_corn", POPPED_CORN);
-        registerWithTab("candied_corn", CANDIED_CORN);
-        registerWithTab("corn_kernels", CORN_KERNELS);
-        registerWithTab("wild_corn", WILD_CORN);
-        registerWithTab("wild_grapes", WILD_GRAPES);
-        registerWithTab("trellis", TRELLIS);
-        registerWithTab("cornmeal", CORNMEAL);
-        registerWithTab("corn_dough", CORN_DOUGH);
-        registerWithTab("raw_muffin", RAW_MUFFIN);
-        registerWithTab("corn_bread", CORN_BREAD);
-        registerWithTab("corn_muffin", CORN_MUFFIN);
-        registerWithTab("tortilla", TORTILLA);
-
-        if (NMLIntegration.isLoaded())
-            BnCNMLItems.registerAll();
 
         registerWithTab("kimchi", KIMCHI);
         registerWithTab("jerky", JERKY);
