@@ -81,6 +81,7 @@
   "brewinandchewin.tooltip.unknown_fluid": "Unknown Fluid",
   "brewinandchewin.container.keg.served_in": "Served in: %s",
   "brewinandchewin.container.keg.temperature_requirement": "Must Be %s",
+  "brewinandchewin.container.keg.no_fluid_required": "No fluid required (empty tank)",
   "brewinandchewin.container.keg": "Keg",
   "brewinandchewin.container.keg.cold": "Cold",
   "brewinandchewin.container.keg.chilly": "Chilly",

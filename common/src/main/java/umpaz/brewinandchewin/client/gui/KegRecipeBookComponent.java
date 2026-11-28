@@ -256,7 +256,7 @@ public class KegRecipeBookComponent extends RecipeBookComponent<KegMenu> {
                     gui.setComponentTooltipForNextFrame(this.minecraft.font, components, mouseX, mouseY);
                 }
             } else if (ingredient.isEmpty() && !this.menu.kegTank.isEmpty()) {
-                gui.setComponentTooltipForNextFrame(this.minecraft.font, List.of(Component.literal("No fluid required (empty tank)").withStyle(ChatFormatting.RED)), mouseX, mouseY);
+                gui.setComponentTooltipForNextFrame(this.minecraft.font, List.of(Component.translatable("brewinandchewin.container.keg.no_fluid_required").withStyle(ChatFormatting.RED)), mouseX, mouseY);
             }
         }
     }
