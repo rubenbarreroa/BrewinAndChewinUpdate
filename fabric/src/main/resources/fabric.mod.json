@@ -3,16 +3,19 @@
   "id": "brewinandchewin",
   "version": "4.5.0+26.3",
   "name": "Brewin' And Chewin'",
-  "description": "Fermenting addon for Farmer's Delight.",
+  "description": "Fermenting addon for Farmer's Delight. (Unofficial 26.3 Fabric port of 4.5.0)",
   "authors": [
     "Probleyes",
     "Umpaz",
     "MerchantCalico"
   ],
+  "contributors": [
+    "rubenbarreroa"
+  ],
   "contact": {
     "homepage": "https://modrinth.com/mod/brewin-and-chewin/",
-    "issues": "https://github.com/ChefsDelights/BrewinAndChewin/issues",
-    "sources": "https://github.com/ChefsDelights/BrewinAndChewin"
+    "issues": "https://github.com/rubenbarreroa/BrewinAndChewinUpdate/issues",
+    "sources": "https://github.com/rubenbarreroa/BrewinAndChewinUpdate"
   },
   "license": "MIT",
   "icon": "assets/brewinandchewin/icon.png",
